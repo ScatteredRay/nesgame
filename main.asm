@@ -1,11 +1,11 @@
-.segment "HEADER"
+.segment "INESHDR"
 .byte "N", "E", "S", $1A
 .byte $02 ; Size of PRG Rom / 16kb
 .byte $01 ; Size of CHG Rom / 8kb
 .byte $00
-.byte $09 ; nes 2.0 format
+.byte $08 ; nes 2.0 format
 
-.segment "STARTUP"
+.segment "CODE"
 start:
 lda #$01
 reset: ; Execution starts at reset
@@ -24,7 +24,7 @@ brk
 .word reset
 .word irq
 
-.segment "CHARS"
+.segment "CHR"
 .byte "I", "N", "D", "Y"
 .byte "I", "N", "D", "Y"
 .byte "I", "N", "D", "Y"
