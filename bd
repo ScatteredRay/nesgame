@@ -8,7 +8,7 @@ case "$1" in
   ;;
 "build")
   echo "Building"
-  ca65 ./main.asm -g -o main.o && ld65 -C nrom256-without-dmc.cfg main.o -o main.nes
+  ca65 -g ./main.asm -g -o main.o && ld65 -C nrom256-without-dmc.cfg main.o -o main.nes --dbgfile main.dbg
   ;;
 *)
    echo "Unsupported option"
